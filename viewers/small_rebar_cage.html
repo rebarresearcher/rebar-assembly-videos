@@ -284,7 +284,11 @@
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<style>#save-png, #record, #t-inset-row, #t-guide-row, #t-auto-row, #t-graph-row { display: none !important; }</style>
+<style>
+#subtitle, #save-png, #record, #t-inset-row, #t-guide-row, #t-auto-row, #t-graph-row { display: none !important; }
+#legend .toggles { margin-top: 0; padding-top: 0; border-top: 0; }
+#legend ul { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--panel-edge); }
+</style>
 </head>
 <body>
 
@@ -326,17 +330,6 @@
       <button id="faster">2&times;</button>
     </div>
   </div>
-  <ul>
-    <li><span class="sw" style="background:var(--current)"></span>Current bar</li>
-    <li><span class="sw" style="background:var(--placed)"></span>Bar placed</li>
-    <li><span class="sw" style="background:var(--tie)"></span>Tie welded</li>
-    <li><span class="sw" style="background:var(--missed)"></span>Tie left to a human</li>
-    <li><span class="sw" style="background:var(--gripper-path)"></span>Gripper path</li>
-    <li id="legend-welder-path"><span class="sw" style="background:var(--welder-path)"></span>Welder path</li>
-    <li><span class="ln"></span>Insert / retreat</li>
-    <li><span class="ln dashed"></span>Transit / transfer</li>
-    <li id="legend-weld-disc"><span class="sw disc" style="background:var(--welder-path)"></span>Weld waypoint</li>
-  </ul>
   <div class="toggles">
     <label><input type="checkbox" id="t-trail" checked> Tool trail</label>
     <label><input type="checkbox" id="t-ties" checked> Tie points</label>
@@ -367,6 +360,17 @@
   <button id="reset-view">Reset view</button>
   <button id="save-png">Save PNG</button>
   <button id="record" title="Renders the whole plan from this view, inside the 16:9 frame, at 1920x1080 and 60 fps, and downloads it as an MP4">Record video</button>
+  <ul>
+    <li><span class="sw" style="background:var(--current)"></span>Current bar</li>
+    <li><span class="sw" style="background:var(--placed)"></span>Bar placed</li>
+    <li><span class="sw" style="background:var(--tie)"></span>Tie welded</li>
+    <li><span class="sw" style="background:var(--missed)"></span>Tie left to a human</li>
+    <li><span class="sw" style="background:var(--gripper-path)"></span>Gripper path</li>
+    <li id="legend-welder-path"><span class="sw" style="background:var(--welder-path)"></span>Welder path</li>
+    <li><span class="ln"></span>Insert / retreat</li>
+    <li><span class="ln dashed"></span>Transit / transfer</li>
+    <li id="legend-weld-disc"><span class="sw disc" style="background:var(--welder-path)"></span>Weld waypoint</li>
+  </ul>
 </div>
 
 <div class="panel" id="pick">
@@ -1542,7 +1546,7 @@ document.getElementById('tally-n').textContent = DATA.tally.planned + '/' + DATA
     ['track travel', m.track_travel, v => v.toFixed(1) + ' m'],
     ['joint travel', m.arm_travel, v => v.toFixed(0) + ' rad'],
   ];
-  document.getElementById('metrics').innerHTML = rows.map(([k, v, fmt]) => {
+  document.getElementById('metrics').innerHTML = rows.filter(([k]) => k !== 'planning time' && k !== 'execution time').map(([k, v, fmt]) => {
     const known = typeof v === 'number' && isFinite(v);
     return '<span class="k">' + k + '</span><span class="v' + (known ? '' : ' none') + '">' +
            (known ? fmt(v) : 'not recorded') + '</span>';
