@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Sequence and Motion Planning for Reinforcement Cage Assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #f4f6f9;
+    --panel: #ffffff;
+    --panel-edge: #d7dde6;
+    --ink: #171d26;
+    --ink-soft: #5c6879;
+    --accent: #b06d0c;
+    --shadow: 0 1px 2px rgba(23, 29, 38, .06), 0 8px 24px rgba(23, 29, 38, .08);
+    --ui: "Barlow", "Segoe UI", system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #10141a;
+      --panel: #171d26;
+      --panel-edge: #29323f;
+      --ink: #e4e8ef;
+      --ink-soft: #a3aebe;
+      --accent: #e8a33d;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--ui);
+    line-height: 1.5;
+  }
+
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+
+  header {
+    max-width: 860px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 12px;
+  }
+
+  .authors {
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    margin: 0 0 24px;
+  }
+
+  .summary {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  section { margin-top: 56px; }
+
+  .cage-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .facts {
+    color: var(--ink-soft);
+    margin-left: 12px;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .open {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .open:hover { text-decoration: underline; }
+
+  .frame {
+    width: 100%;
+    height: 840px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .hint {
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Automated Sequence and Motion Planning for Reinforcement Cage Assembly</h1>
+    <p class="authors">Anonymous authors</p>
+    <p class="summary">We present an integrated framework that plans the sequence and motions for rebar placement and connection making, given only a cage design and a robot workcell layout. A backward state-space search finds the placement sequence by repeatedly removing rebars from the partial structure.</p>
+  </header>
+
+  <p class="hint">Each viewer replays a complete plan. Click into a viewer to use its controls.</p>
+
+  <section>
+    <div class="cage-head">
+      <h2>Small rebar cage <span class="facts">16 rebars, 64 connections</span></h2>
+      <a class="open" href="viewers/small_rebar_cage.html" target="_blank" rel="noopener">Open full screen</a>
+    </div>
+    <div class="frame">
+      <iframe src="viewers/small_rebar_cage.html" loading="lazy" title="Plan viewer for the small rebar cage"></iframe>
+    </div>
+  </section>
+
+  <section>
+    <div class="cage-head">
+      <h2>Column footing <span class="facts">35 rebars, 142 connections</span></h2>
+      <a class="open" href="viewers/column_footing.html" target="_blank" rel="noopener">Open full screen</a>
+    </div>
+    <div class="frame">
+      <iframe src="viewers/column_footing.html" loading="lazy" title="Plan viewer for the column footing"></iframe>
+    </div>
+  </section>
+
+  <section>
+    <div class="cage-head">
+      <h2>Horizontal wall <span class="facts">17 rebars, 60 connections</span></h2>
+      <a class="open" href="viewers/horizontal_wall.html" target="_blank" rel="noopener">Open full screen</a>
+    </div>
+    <div class="frame">
+      <iframe src="viewers/horizontal_wall.html" loading="lazy" title="Plan viewer for the horizontal wall"></iframe>
+    </div>
+  </section>
+</main>
+</body>
+</html>
